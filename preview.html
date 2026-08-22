@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Resume Preview</title>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+            background: #e5e7eb;
+            font-family: Arial, sans-serif;
+            padding: 25px;
+        }
+
+
+        .top-bar {
+            max-width: 794px;
+            margin: 0 auto 15px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+
+        .top-bar h1 {
+            font-size: 22px;
+            color: #111827;
+        }
+
+
+        .print-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+
+        .print-btn:hover {
+            background: #1d4ed8;
+        }
+
+
+        .resume {
+
+            width: 794px;
+
+            min-height: 1123px;
+
+            margin: auto;
+
+            background: white;
+
+            padding: 45px 55px;
+
+            box-shadow:
+                0 5px 25px rgba(0,0,0,0.12);
+
+        }
+
+
+        /* HEADER */
+
+        .header {
+
+            text-align: center;
+
+            padding-bottom: 15px;
+
+            border-bottom: 2px solid #2563eb;
+
+        }
+
+
+        .header h2 {
+
+            font-size: 30px;
+
+            color: #111827;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .contact {
+
+            font-size: 13px;
+
+            color: #555;
+
+            line-height: 1.5;
+
+        }
+
+
+        /* SECTIONS */
+
+        .section {
+
+            margin-top: 18px;
+
+        }
+
+
+        .section h3 {
+
+            font-size: 18px;
+
+            color: #2563eb;
+
+            border-bottom: 1px solid #d1d5db;
+
+            padding-bottom: 5px;
+
+            margin-bottom: 9px;
+
+        }
+
+
+        .section p {
+
+            font-size: 13px;
+
+            line-height: 1.5;
+
+            color: #222;
+
+            margin-bottom: 4px;
+
+        }
+
+
+        /* EDUCATION */
+
+        .education-item {
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .education-item:last-child {
+
+            margin-bottom: 0;
+
+        }
+
+
+        .education-degree {
+
+            font-weight: bold;
+
+            font-size: 14px;
+
+            margin-bottom: 3px;
+
+        }
+
+
+        .education-details {
+
+            font-size: 13px;
+
+            line-height: 1.5;
+
+        }
+
+
+        /* LIST STYLE */
+
+        .line-list {
+
+            display: block;
+
+        }
+
+
+        .line-list div {
+
+            font-size: 13px;
+
+            line-height: 1.5;
+
+            margin-bottom: 2px;
+
+        }
+
+
+        /* PROJECT */
+
+        .project-item {
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .project-item:last-child {
+
+            margin-bottom: 0;
+
+        }
+
+
+        .project-name {
+
+            font-weight: bold;
+
+            font-size: 14px;
+
+            margin-bottom: 3px;
+
+        }
+
+
+        .project-description {
+
+            font-size: 13px;
+
+            line-height: 1.5;
+
+        }
+
+
+        /* TEMPLATE 2 */
+
+        .template-two {
+
+            border-left: 10px solid #111827;
+
+        }
+
+
+        .template-two .header {
+
+            text-align: left;
+
+            border-bottom: 2px solid #111827;
+
+        }
+
+
+        .template-two .section h3 {
+
+            color: #111827;
+
+            border-bottom: 2px solid #111827;
+
+        }
+
+
+        /* PRINT */
+
+        @media print {
+
+            body {
+
+                background: white;
+
+                padding: 0;
+
+            }
+
+
+            .top-bar {
+
+                display: none;
+
+            }
+
+
+            .resume {
+
+                width: 100%;
+
+                min-height: auto;
+
+                padding: 35px 45px;
+
+                margin: 0;
+
+                box-shadow: none;
+
+            }
+
+        }
+
+
+        @media(max-width: 850px) {
+
+            body {
+
+                padding: 10px;
+
+            }
+
+
+            .resume {
+
+                width: 100%;
+
+                padding: 30px;
+
+            }
+
+
+            .top-bar {
+
+                flex-direction: column;
+
+                gap: 10px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="top-bar">
+
+    <h1>
+        Resume Preview
+    </h1>
+
+
+    <button
+        class="print-btn"
+        onclick="window.print()">
+
+        Print / Save as PDF
+
+    </button>
+
+</div>
+
+
+
+<div
+    class="resume"
+    id="resumePreview">
+
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h2 id="previewName">
+            Your Name
+        </h2>
+
+
+        <div
+            class="contact"
+            id="previewContact">
+
+            Email | Phone | Location
+
+        </div>
+
+
+        <div
+            class="contact"
+            id="previewAddress">
+
+        </div>
+
+    </div>
+
+
+
+    <!-- OBJECTIVE -->
+
+    <div class="section">
+
+        <h3>
+            Objective
+        </h3>
+
+
+        <p id="previewObjective">
+            Career objective
+        </p>
+
+    </div>
+
+
+
+    <!-- EDUCATION -->
+
+    <div class="section">
+
+        <h3>
+            Education
+        </h3>
+
+
+        <div id="previewEducation"></div>
+
+    </div>
+
+
+
+    <!-- SKILLS -->
+
+    <div class="section">
+
+        <h3>
+            Skills
+        </h3>
+
+
+        <div
+            class="line-list"
+            id="previewSkills">
+
+        </div>
+
+    </div>
+
+
+
+    <!-- COURSES -->
+
+    <div class="section">
+
+        <h3>
+            Courses & Certifications
+        </h3>
+
+
+        <div
+            class="line-list"
+            id="previewCourses">
+
+        </div>
+
+    </div>
+
+
+
+    <!-- PROJECTS -->
+
+    <div class="section">
+
+        <h3>
+            Projects
+        </h3>
+
+
+        <div id="previewProjects"></div>
+
+    </div>
+
+
+</div>
+
+
+
+<script>
+
+
+// GET DATA
+
+const resumeData =
+    JSON.parse(
+        localStorage.getItem("resumeData")
+    );
+
+
+const selectedTemplate =
+    localStorage.getItem("selectedTemplate");
+
+
+// APPLY DATA
+
+if (resumeData) {
+
+
+    // NAME
+
+    document.getElementById(
+        "previewName"
+    ).textContent =
+        resumeData.name || "Your Name";
+
+
+    // CONTACT
+
+    const contact = [
+
+        resumeData.email,
+
+        resumeData.phone,
+
+        resumeData.location
+
+    ].filter(Boolean).join(" | ");
+
+
+    document.getElementById(
+        "previewContact"
+    ).textContent =
+        contact;
+
+
+    // ADDRESS
+
+    document.getElementById(
+        "previewAddress"
+    ).textContent =
+        resumeData.address || "";
+
+
+    // OBJECTIVE
+
+    document.getElementById(
+        "previewObjective"
+    ).textContent =
+        resumeData.objective || "Career objective";
+
+
+    // EDUCATION
+
+    const educationContainer =
+        document.getElementById(
+            "previewEducation"
+        );
+
+
+    educationContainer.innerHTML = "";
+
+
+    if (
+        resumeData.education &&
+        resumeData.education.length > 0
+    ) {
+
+        resumeData.education.forEach(
+            education => {
+
+                if (
+                    !education.degree &&
+                    !education.college &&
+                    !education.year &&
+                    !education.cgpa
+                ) {
+                    return;
+                }
+
+
+                const item =
+                    document.createElement("div");
+
+                item.className =
+                    "education-item";
+
+
+                item.innerHTML = `
+
+                    <div class="education-degree">
+                        ${education.degree || ""}
+                    </div>
+
+                    <div class="education-details">
+                        ${education.college || ""}
+                    </div>
+
+                    <div class="education-details">
+                        ${education.year || ""}
+                        ${education.year && education.cgpa ? " | " : ""}
+                        ${education.cgpa || ""}
+                    </div>
+
+                `;
+
+
+                educationContainer.appendChild(item);
+
+            }
+        );
+
+    }
+
+
+
+    // SKILLS
+
+    const skillsContainer =
+        document.getElementById(
+            "previewSkills"
+        );
+
+
+    skillsContainer.innerHTML = "";
+
+
+    const skills =
+        (resumeData.skills || "")
+        .split("\n")
+        .map(skill => skill.trim())
+        .filter(skill => skill);
+
+
+    skills.forEach(skill => {
+
+        const div =
+            document.createElement("div");
+
+        div.textContent = skill;
+
+        skillsContainer.appendChild(div);
+
+    });
+
+
+
+    // COURSES
+
+    const coursesContainer =
+        document.getElementById(
+            "previewCourses"
+        );
+
+
+    coursesContainer.innerHTML = "";
+
+
+    const courses =
+        (resumeData.courses || "")
+        .split("\n")
+        .map(course => course.trim())
+        .filter(course => course);
+
+
+    courses.forEach(course => {
+
+        const div =
+            document.createElement("div");
+
+        div.textContent = course;
+
+        coursesContainer.appendChild(div);
+
+    });
+
+
+
+    // PROJECTS
+
+    const projectsContainer =
+        document.getElementById(
+            "previewProjects"
+        );
+
+
+    projectsContainer.innerHTML = "";
+
+
+    if (
+        resumeData.projects &&
+        resumeData.projects.length > 0
+    ) {
+
+        resumeData.projects.forEach(
+            project => {
+
+                if (
+                    !project.name &&
+                    !project.description
+                ) {
+                    return;
+                }
+
+
+                const item =
+                    document.createElement("div");
+
+                item.className =
+                    "project-item";
+
+
+                item.innerHTML = `
+
+                    <div class="project-name">
+                        ${project.name || ""}
+                    </div>
+
+                    <div class="project-description">
+                        ${project.description || ""}
+                    </div>
+
+                `;
+
+
+                projectsContainer.appendChild(item);
+
+            }
+        );
+
+    }
+
+}
+
+
+// TEMPLATE
+
+if (selectedTemplate === "2") {
+
+    document
+        .getElementById("resumePreview")
+        .classList.add("template-two");
+
+}
+
+</script>
+
+
+</body>
+
+</html>

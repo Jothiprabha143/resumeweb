@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Resume</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f4f6f8;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.10);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #111827;
+        }
+
+        h2 {
+            color: #2563eb;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #2563eb;
+            padding-bottom: 7px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+            color: #111827;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 7px;
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .education-box,
+        .project-box {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .education-title,
+        .project-title {
+            font-size: 17px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #111827;
+        }
+
+        .add-btn {
+            background: #111827;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+
+        .add-btn:hover {
+            background: #374151;
+        }
+
+        .remove-btn {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        .generate-btn {
+            display: block;
+            width: 100%;
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 30px;
+        }
+
+        .generate-btn:hover {
+            background: #1d4ed8;
+        }
+
+        @media(max-width: 700px) {
+
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 20px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Create Your Resume</h1>
+
+    <!-- PERSONAL DETAILS -->
+
+    <h2>Personal Details</h2>
+
+    <label>Name</label>
+    <input type="text" id="name" placeholder="Your full name">
+
+    <div class="grid">
+
+        <div>
+            <label>Email</label>
+            <input type="email" id="email" placeholder="example@gmail.com">
+        </div>
+
+        <div>
+            <label>Phone</label>
+            <input type="text" id="phone" placeholder="9876543210">
+        </div>
+
+    </div>
+
+    <div class="grid">
+
+        <div>
+            <label>Location</label>
+            <input type="text" id="location" placeholder="Coimbatore">
+        </div>
+
+        <div>
+            <label>Address</label>
+            <input type="text" id="address" placeholder="Your address">
+        </div>
+
+    </div>
+
+
+    <!-- OBJECTIVE -->
+
+    <h2>Objective</h2>
+
+    <textarea
+        id="objective"
+        placeholder="Write your career objective"></textarea>
+
+
+    <!-- EDUCATION -->
+
+    <h2>Education</h2>
+
+    <div id="educationContainer">
+
+        <div class="education-box">
+
+            <div class="education-title">
+                Education 1
+            </div>
+
+            <label>Degree</label>
+
+            <input
+                type="text"
+                class="degree"
+                placeholder="B.Sc Computer Science">
+
+
+            <label>College / University</label>
+
+            <input
+                type="text"
+                class="college"
+                placeholder="College name">
+
+
+            <div class="grid">
+
+                <div>
+
+                    <label>Year</label>
+
+                    <input
+                        type="text"
+                        class="year"
+                        placeholder="2022 - 2025">
+
+                </div>
+
+                <div>
+
+                    <label>Percentage / CGPA</label>
+
+                    <input
+                        type="text"
+                        class="cgpa"
+                        placeholder="7.6 CGPA">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <button
+        type="button"
+        class="add-btn"
+        onclick="addEducation()">
+
+        + Add Education
+
+    </button>
+
+
+    <!-- SKILLS -->
+
+    <h2>Skills</h2>
+
+    <textarea
+        id="skills"
+        placeholder="Enter each skill on a new line&#10;C&#10;Python&#10;HTML&#10;CSS&#10;JavaScript"></textarea>
+
+
+    <!-- COURSES -->
+
+    <h2>Courses & Certifications</h2>
+
+    <textarea
+        id="courses"
+        placeholder="Enter each course or certification on a new line"></textarea>
+
+
+    <!-- PROJECTS -->
+
+    <h2>Projects</h2>
+
+    <div id="projectContainer">
+
+        <div class="project-box">
+
+            <div class="project-title">
+                Project 1
+            </div>
+
+            <label>Project Title</label>
+
+            <input
+                type="text"
+                class="projectName"
+                placeholder="Project title">
+
+
+            <label>Project Description</label>
+
+            <textarea
+                class="projectDescription"
+                placeholder="Describe your project"></textarea>
+
+        </div>
+
+    </div>
+
+    <button
+        type="button"
+        class="add-btn"
+        onclick="addProject()">
+
+        + Add Project
+
+    </button>
+
+
+    <!-- GENERATE -->
+
+    <button
+        type="button"
+        class="generate-btn"
+        onclick="generateResume()">
+
+        Generate Resume
+
+    </button>
+
+</div>
+
+
+<script>
+
+let educationCount = 1;
+
+let projectCount = 1;
+
+
+// ADD EDUCATION
+
+function addEducation() {
+
+    educationCount++;
+
+    const container =
+        document.getElementById("educationContainer");
+
+    const box =
+        document.createElement("div");
+
+    box.className = "education-box";
+
+    box.innerHTML = `
+
+        <div class="education-title">
+            Education ${educationCount}
+        </div>
+
+        <label>Degree</label>
+
+        <input
+            type="text"
+            class="degree"
+            placeholder="M.Sc Computer Science">
+
+
+        <label>College / University</label>
+
+        <input
+            type="text"
+            class="college"
+            placeholder="College name">
+
+
+        <div class="grid">
+
+            <div>
+
+                <label>Year</label>
+
+                <input
+                    type="text"
+                    class="year"
+                    placeholder="2025 - 2027">
+
+            </div>
+
+            <div>
+
+                <label>Percentage / CGPA</label>
+
+                <input
+                    type="text"
+                    class="cgpa"
+                    placeholder="8.5 CGPA">
+
+            </div>
+
+        </div>
+
+        <button
+            type="button"
+            class="remove-btn"
+            onclick="this.parentElement.remove()">
+
+            Remove
+
+        </button>
+
+    `;
+
+    container.appendChild(box);
+}
+
+
+// ADD PROJECT
+
+function addProject() {
+
+    projectCount++;
+
+    const container =
+        document.getElementById("projectContainer");
+
+    const box =
+        document.createElement("div");
+
+    box.className = "project-box";
+
+    box.innerHTML = `
+
+        <div class="project-title">
+            Project ${projectCount}
+        </div>
+
+        <label>Project Title</label>
+
+        <input
+            type="text"
+            class="projectName"
+            placeholder="Project title">
+
+
+        <label>Project Description</label>
+
+        <textarea
+            class="projectDescription"
+            placeholder="Describe your project"></textarea>
+
+
+        <button
+            type="button"
+            class="remove-btn"
+            onclick="this.parentElement.remove()">
+
+            Remove
+
+        </button>
+
+    `;
+
+    container.appendChild(box);
+}
+
+
+// GENERATE RESUME
+
+function generateResume() {
+
+    const education = [];
+
+    document
+        .querySelectorAll(".education-box")
+        .forEach(box => {
+
+            education.push({
+
+                degree:
+                    box.querySelector(".degree").value,
+
+                college:
+                    box.querySelector(".college").value,
+
+                year:
+                    box.querySelector(".year").value,
+
+                cgpa:
+                    box.querySelector(".cgpa").value
+
+            });
+
+        });
+
+
+    const projects = [];
+
+    document
+        .querySelectorAll(".project-box")
+        .forEach(box => {
+
+            projects.push({
+
+                name:
+                    box.querySelector(".projectName").value,
+
+                description:
+                    box.querySelector(".projectDescription").value
+
+            });
+
+        });
+
+
+    const resumeData = {
+
+        name:
+            document.getElementById("name").value,
+
+        email:
+            document.getElementById("email").value,
+
+        phone:
+            document.getElementById("phone").value,
+
+        location:
+            document.getElementById("location").value,
+
+        address:
+            document.getElementById("address").value,
+
+        objective:
+            document.getElementById("objective").value,
+
+        education:
+            education,
+
+        skills:
+            document.getElementById("skills").value,
+
+        courses:
+            document.getElementById("courses").value,
+
+        projects:
+            projects
+
+    };
+
+
+    localStorage.setItem(
+        "resumeData",
+        JSON.stringify(resumeData)
+    );
+
+
+    window.location.href = "template.html";
+
+}
+
+</script>
+
+</body>
+
+</html>

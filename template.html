@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Choose Resume Template</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f3f4f6;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #111827;
+        }
+
+        .templates {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .template-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.10);
+        }
+
+        .template-card h2 {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .resume-demo {
+            background: white;
+            min-height: 650px;
+            border: 1px solid #d1d5db;
+            padding: 30px;
+        }
+
+        .demo-header {
+            text-align: center;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #2563eb;
+        }
+
+        .demo-header h3 {
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .demo-contact {
+            font-size: 12px;
+            color: #555;
+        }
+
+        .demo-section {
+            margin-top: 18px;
+        }
+
+        .demo-section h4 {
+            color: #2563eb;
+            border-bottom: 1px solid #d1d5db;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+        }
+
+        .demo-section p {
+            font-size: 12px;
+            line-height: 1.5;
+            margin-bottom: 6px;
+        }
+
+        /* TEMPLATE 2 */
+
+        .modern {
+            border-left: 10px solid #111827;
+        }
+
+        .modern .demo-header {
+            text-align: left;
+            border-bottom: 3px solid #111827;
+        }
+
+        .modern .demo-section h4 {
+            color: #111827;
+            border-bottom: 2px solid #111827;
+        }
+
+        .use-btn {
+            display: block;
+            margin: 20px auto 0;
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .use-btn:hover {
+            background: #1d4ed8;
+        }
+
+        @media(max-width: 800px) {
+
+            body {
+                padding: 10px;
+            }
+
+            .templates {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>Choose Resume Template</h1>
+
+
+<div class="templates">
+
+
+    <!-- TEMPLATE 1 -->
+
+    <div class="template-card">
+
+        <h2>Template 1 - Classic</h2>
+
+        <div class="resume-demo">
+
+            <div class="demo-header">
+
+                <h3>YOUR NAME</h3>
+
+                <div class="demo-contact">
+                    email@example.com | 9876543210 | Coimbatore
+                </div>
+
+            </div>
+
+
+            <div class="demo-section">
+
+                <h4>OBJECTIVE</h4>
+
+                <p>
+                    Motivated fresher looking to develop
+                    technical skills and contribute to an organization.
+                </p>
+
+            </div>
+
+
+            <div class="demo-section">
+
+                <h4>EDUCATION</h4>
+
+                <p><b>B.Sc Computer Science</b></p>
+
+                <p>ABC College</p>
+
+                <p>2022 - 2025 | 7.6 CGPA</p>
+
+            </div>
+
+
+            <div class="demo-section">
+
+                <h4>SKILLS</h4>
+
+                <p>Python</p>
+                <p>HTML</p>
+                <p>CSS</p>
+
+            </div>
+
+
+            <div class="demo-section">
+
+                <h4>COURSES & CERTIFICATIONS</h4>
+
+                <p>Python Certification</p>
+                <p>Web Development</p>
+
+            </div>
+
+
+            <div class="demo-section">
+
+                <h4>PROJECTS</h4>
+
+                <p><b>Resume Builder</b></p>
+
+                <p>
+                    A web application for creating resumes.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="use-btn"
+            onclick="selectTemplate('1')">
+
+            Use Template 1
+
+        </button>
+
+    </div>
+
+
+
+    <!-- TEMPLATE 2 -->
+
+    <div class="template-card">
+
+        <h2>Template 2 - Modern</h2>
+
+        <div class="resume-demo modern">
+
+            <div class="demo-header">
+
+                <h3>YOUR NAME</h3>
+
+                <div class="demo-contact">
+                    email@example.com | 9876543210 | Coimbatore
+                </div>
+
+            </div>
+
+
+            <div class="demo-section">
+
+                <h4>OBJECTIVE</h4>
+
+                <p>
+                    Motivated fresher looking to apply
+                    technical knowledge and skills.
+                </p>
+
+            </div>
+
+
+            <div class="demo-section">
+
+                <h4>EDUCATION</h4>
+
+                <p><b>M.Sc Computer Science</b></p>
+
+                <p>ABC College</p>
+
+                <p>2025 - 2027 | 8.5 CGPA</p>
+
+            </div>
+
+
+            <div class="demo-section">
+
+                <h4>SKILLS</h4>
+
+                <p>Python</p>
+                <p>HTML & CSS</p>
+                <p>JavaScript</p>
+
+            </div>
+
+
+            <div class="demo-section">
+
+                <h4>COURSES & CERTIFICATIONS</h4>
+
+                <p>Generative AI</p>
+                <p>Web Development</p>
+
+            </div>
+
+
+            <div class="demo-section">
+
+                <h4>PROJECTS</h4>
+
+                <p><b>Resume Builder</b></p>
+
+                <p>
+                    Resume creation web application.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="use-btn"
+            onclick="selectTemplate('2')">
+
+            Use Template 2
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+function selectTemplate(template) {
+
+    localStorage.setItem(
+        "selectedTemplate",
+        template
+    );
+
+    window.location.href = "preview.html";
+
+}
+
+</script>
+
+</body>
+
+</html>
